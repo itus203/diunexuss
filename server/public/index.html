@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+    <title>Diunexuss - University Social Network</title>
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-left">
+            <i class="logo fas fa-igloo"></i>
+            <h1>Diunexuss</h1>
+        </div>
+        <div class="topbar-center">
+            <div class="topbar-search">
+                <i class="search-icon fas fa-search"></i>
+                <input type="text" placeholder="Search Diunexuss...">
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="line-container">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu">
+        <div class="menu-top">
+            <div class="menu-search">
+                <i class="search-icon fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+        </div>
+        <div class="menu-center">
+            <div class="menu-item"><i class="fas fa-home"></i><span>Home</span></div>
+            <div class="menu-item"><i class="fas fa-paper-plane"></i><span>Pages</span></div>
+            <div class="menu-item"><i class="fas fa-user-friends"></i><span>Groups</span></div>
+            <div class="menu-item"><i class="fas fa-users"></i><span>People</span></div>
+            <div class="menu-item"><i class="fas fa-bullhorn"></i><span>Updates</span></div>
+            <div class="menu-item"><i class="fas fa-bell"></i><span>Notifications</span></div>
+        </div>
+        <div class="menu-bottom">
+            <div class="menu-bottom-user">
+                <img src="https://images.pexels.com/photos/5944321/pexels-photo-5944321.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500" alt="">
+                <span id="menuUserName">Guest</span>
+            </div>
+            <i class="far fa-question-circle"></i>
+        </div>
+    </div>
+
+    <div id="app" class="app-container">
+        <div id="auth">
+            <h2 style="color:#000;">🌟 Welcome to Diunexuss</h2>
+            <p style="color:#666;margin-bottom:20px;">Connect with your university community</p>
+            
+            <div id="register">
+                <h3>Create Account</h3>
+                <input id="rname" placeholder="Full Name">
+                <input id="remail" placeholder="Email (@2.diu.edu.bd)">
+                <input id="rpassword" type="password" placeholder="Password">
+                <select id="rrole">
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="alumni">Alumni</option>
+                </select>
+                <button id="registerBtn">Register</button>
+            </div>
+
+            <div id="verifySection" style="display:none;margin-top:15px;padding:15px;background:#f0f8ff;border-radius:8px;">
+                <h4>📧 Verify Your Email</h4>
+                <p style="color:#555;font-size:14px;">Enter the OTP sent to your email</p>
+                <input id="verifyEmail" placeholder="Email">
+                <input id="verifyOtp" placeholder="Enter OTP">
+                <button id="verifyBtn">Verify OTP</button>
+                <button id="resendBtn" style="background:#666;">Resend OTP</button>
+                <div id="previewLink" style="margin-top:8px;color:#0066cc;font-size:12px;"></div>
+            </div>
+
+            <hr style="margin:20px 0;">
+
+            <div id="login">
+                <h3>Login</h3>
+                <input id="lemail" placeholder="Email">
+                <input id="lpassword" type="password" placeholder="Password">
+                <button id="loginBtn">Login</button>
+                <p style="margin-top:10px;color:#666;font-size:13px;">Use your university email (@2.diu.edu.bd)</p>
+            </div>
+        </div>
+
+        <div id="mainPanel" style="display:none;">
+            <div class="top">
+                <div style="color:#222;">👋 Welcome, <span id="userName"></span> (<span id="userRole"></span>)</div>
+                <button id="logoutBtn">Logout</button>
+            </div>
+            
+            <div class="compose">
+                <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                <input type="file" id="postImage" accept="image/*" style="margin:5px 0;">
+                <button id="postBtn">📤 Post</button>
+            </div>
+            
+            <div class="feed" id="feed"></div>
+
+            <div class="chat">
+                <h4>💬 Chat</h4>
+                <input id="chatRoom" placeholder="Room ID"><button id="joinRoom">Join</button>
+                <div id="messages" style="height:150px;overflow:auto;border:1px solid #ddd;padding:10px;margin:10px 0;background:#fafafa;border-radius:5px;"></div>
+                <div style="display:flex;gap:5px;">
+                    <input id="chatInput" style="flex:1;" placeholder="Type a message...">
+                    <button id="sendChat">Send</button>
+                </div>
+
+                <h4 style="margin-top:20px;">📹 Video Call</h4>
+                <button id="startCall">Start Call</button>
+                <div style="display:flex;gap:10px;margin-top:10px;">
+                    <video id="localVideo" autoplay muted style="width:200px;border:1px solid #ddd;border-radius:5px;"></video>
+                    <video id="remoteVideo" autoplay style="width:200px;border:1px solid #ddd;border-radius:5px;"></video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
